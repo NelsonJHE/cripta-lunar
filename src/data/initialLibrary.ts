@@ -9,14 +9,13 @@ import nochesSilencio from '../assets/images/card_noches_silencio_1797103559903.
 import fragmentosOtono from '../assets/images/card_fragmentos_otono_1797103560586.jpg';
 import ultimaEstacion from '../assets/images/card_ultima_estacion_1797103561652.jpg';
 import cuadernoNocturno from '../assets/images/card_cuaderno_nocturno_1797103562065.jpg';
+import heroDesk from '../assets/images/Gemini_Generated_Image_6wu97m6wu97m6wu9__1__d3d51b14.jpeg';
+import hoodedMuse from '../assets/images/Gemini_Generated_Image_fc6u8fc6u8fc6u8f__1__ef801e68.jpeg';
 
 export const LIBRARY_ARTWORK = {
   // Ilustración del banner de bienvenida
-  heroDesk: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_6wu97m6wu97m6wu9__1__d3d51b14.jpeg`,
-
-  // Ilustración sombría del Guardián derecho
-  hoodedMuse: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_fc6u8fc6u8fc6u8f__1__ef801e68.jpeg`,
-
+  heroDesk,
+  hoodedMuse,
   // Ilustración anterior para el pie del sidebar izquierdo
   sidebarGuardian,
 
