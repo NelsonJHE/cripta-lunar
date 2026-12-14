@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-script: "Alex Brush", "Cormorant Garamond", cursive;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    /* Light Mode — Pergamino marfil cálido (#F3ECE1 / #FAF6EF) */
+    --bg-canvas: #f3ece1;
+    --bg-canvas-elevated: #faf6ef;
+    --bg-paper-card: #f5ecdc;
+    --bg-paper-muted: #eadbc8;
+    --border-hairline: #d8cbb8;
+    --border-ornate: #c5b195;
+    --text-primary: #2b1b18;
+    --text-secondary: #5c4740;
+    --text-muted: #7d685e;
+    --accent-wine: #3d1b20;
+    --accent-gold: #a98146;
+  }
+
+  .dark {
+    /* Dark Mode — Vigilia nocturna íntima: carbón, cuero y vino apagado */
+    --bg-canvas: #140d0e;
+    --bg-canvas-elevated: #1e1416;
+    --bg-paper-card: #241719;
+    --bg-paper-muted: #2c1d20;
+    --border-hairline: #3b282a;
+    --border-ornate: #624739;
+    --text-primary: #f3ece1;
+    --text-secondary: #d9c5a7;
+    --text-muted: #9e8a7b;
+    --accent-wine: #6a212a;
+    --accent-gold: #c89e62;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+}
+
+.font-literary {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+/* Textura sutil de papel marfil/pergamino con grano orgánico y bordes envejecidos */
+.parchment-grain {
+  position: relative;
+  background-color: #f3ece1;
+  background-image:
+    radial-gradient(ellipse at 14% 12%, rgba(208, 179, 140, 0.16) 0%, transparent 52%),
+    radial-gradient(ellipse at 86% 84%, rgba(164, 127, 86, 0.14) 0%, transparent 56%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(145, 114, 79, 0.1) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
+}
+
+.dark .parchment-grain {
+  background-color: #140d0e;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(114, 34, 44, 0.18) 0%, transparent 54%),
+    radial-gradient(ellipse at 84% 84%, rgba(186, 142, 82, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(8, 4, 5, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Superficie de papel clara con textura y borde ligeramente envejecido */
+.paper-surface {
+  background-color: #faf6ef;
+  background-image:
+    radial-gradient(circle at 92% 90%, rgba(196, 169, 132, 0.14) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.032'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 22px rgba(168, 138, 102, 0.09);
+}
+
+.dark .paper-surface {
+  background-color: #1e1416;
+  background-image:
+    radial-gradient(circle at 92% 90%, rgba(168, 128, 82, 0.06) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.04'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Ambigrama N del Guardián: rotación continua de +180deg controlada por JS */
+.guardian-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guardian-monogram svg {
+  transform-origin: 50% 50%;
+  transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  will-change: transform;
+}
+
+/* Delicate scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 114, 94, 0.28);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(200, 158, 98, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .guardian-monogram svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Manuscrito literario: estilos editoriales para texto enriquecido */
+.manuscript-prose {
+  outline: none;
+  word-break: break-word;
+}
+
+.manuscript-prose:empty::before {
+  content: attr(data-placeholder);
+  color: #9c8879;
+  font-style: italic;
+  pointer-events: none;
+}
+
+.dark .manuscript-prose:empty::before {
+  color: #7a665c;
+}
+
+.manuscript-prose p {
+  margin-bottom: 0.9em;
+}
+
+.manuscript-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.65rem 1.25rem;
+  border-left: 2.5px solid #8e2e38;
+  background-color: rgba(142, 46, 56, 0.045);
+  font-style: italic;
+  color: #46312c;
+}
+
+.dark .manuscript-prose blockquote {
+  border-left-color: #c89e62;
+  background-color: rgba(200, 158, 98, 0.07);
+  color: #dfd0bd;
+}
+
+.manuscript-prose .ornamental-break {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1.75rem auto;
+  color: #8e735b;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  user-select: none;
+}
+
+.dark .manuscript-prose .ornamental-break {
+  color: #c89e62;
+}
+
