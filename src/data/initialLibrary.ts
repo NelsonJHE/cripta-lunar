@@ -3,19 +3,30 @@ import { Collection, EmotionConfig, GuestReader, IdeaSection, Writing } from '..
 /* ========================================================================== */
 /* PUNTOS DE SUSTITUCIÓN DE ILUSTRACIONES (Hero, Guardián y Tarjetas)         */
 /* ========================================================================== */
+
+import sidebarGuardian from '../assets/images/guardian_shadow_lily_1797113250859.jpg';
+import nochesSilencio from '../assets/images/card_noches_silencio_1797103559903.jpg';
+import fragmentosOtono from '../assets/images/card_fragmentos_otono_1797103560586.jpg';
+import ultimaEstacion from '../assets/images/card_ultima_estacion_1797103561652.jpg';
+import cuadernoNocturno from '../assets/images/card_cuaderno_nocturno_1797103562065.jpg';
+
 export const LIBRARY_ARTWORK = {
-  // Ilustración del banner de bienvenida (libro cerrado con separador 128, flor vino tinto, café, pluma y borde de laptop)
-  heroDesk: '/assets/aistudio/Gemini_Generated_Image_6wu97m6wu97m6wu9__1__d3d51b14.jpeg',
-  // Ilustración sombría del Guardián derecho (ojos ámbar, lirio vino tinto y arcos celestes)
-  hoodedMuse: '/assets/aistudio/Gemini_Generated_Image_fc6u8fc6u8fc6u8f__1__ef801e68.jpeg',
+  // Ilustración del banner de bienvenida
+  heroDesk: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_6wu97m6wu97m6wu9__1__d3d51b14.jpeg`,
+
+  // Ilustración sombría del Guardián derecho
+  hoodedMuse: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_fc6u8fc6u8fc6u8f__1__ef801e68.jpeg`,
+
   // Ilustración anterior para el pie del sidebar izquierdo
-  sidebarGuardian: '/src/assets/images/guardian_shadow_lily_1797113250859.jpg',
+  sidebarGuardian,
+
   // Ilustraciones de tarjetas de escritos
-  nochesSilencio: '/src/assets/images/card_noches_silencio_1797103559903.jpg',
-  fragmentosOtono: '/src/assets/images/card_fragmentos_otono_1797103560586.jpg',
-  ultimaEstacion: '/src/assets/images/card_ultima_estacion_1797103561652.jpg',
-  cuadernoNocturno: '/src/assets/images/card_cuaderno_nocturno_1797103562065.jpg',
+  nochesSilencio,
+  fragmentosOtono,
+  ultimaEstacion,
+  cuadernoNocturno,
 };
+
 
 export const COVER_PRESETS = [
   { id: 'noches', label: 'Luna y arboleda', url: LIBRARY_ARTWORK.nochesSilencio },
